@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anindita Talukdar · Portfolio</title>
+<meta name="description" content="Anindita Talukdar, B2B Marketing and Communications Manager. Brand launches, demand generation, events and AI-first marketing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, music-app polish; a recruiter should get the story in 10 seconds
+   IDEA: a music app library crossed with a pin board. Roles are albums, results are pins, skills are playlists
+   PICTURE: a big album cover for "Anindita, Vol. 8" with a now-playing bar, then a masonry wall of result pins
+   COLOUR and TYPE: white ground, ink, one sharp red-pink accent; Inter in four sizes
+   LAYOUT: sidebar library on desktop, tab bar on phone, sections stack as shelves */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121214);--side:light-dark(#f6f6f8,#1b1b1f);--card:light-dark(#f3f3f5,#1f1f24);
+--ink:light-dark(#111114,#f4f4f6);--mute:light-dark(#6b6b74,#a2a2ab);--line:light-dark(#e6e6ea,#2c2c33);
+--red:#fa2d48;--red2:#ff6a3d;--glass:light-dark(rgba(255,255,255,.78),rgba(24,24,28,.78))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px}
+.dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;color:#fff;font-size:14px}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.search input{border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;padding:10px 0;width:100%;outline:none}
+.nav h4{margin:6px 10px;font-size:13px;color:var(--mute);font-weight:600}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;font-weight:500;min-height:40px}
+.nav a:hover,.nav a.on{background:light-dark(#e9e9ee,#2a2a31)}
+.nav a.on{color:var(--red)}
+.nav svg{width:18px;height:18px;flex:none;color:var(--red)}
+.side .cta{margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{filter:brightness(1.08)}
+.btn.soft{background:var(--card);color:var(--ink)}.btn.soft:hover{background:var(--line)}
+.side .btn{width:100%}
+/* now playing bar */
+.top{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px)}
+.mini{width:44px;height:44px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;color:#fff;font-weight:800}
+.np{flex:1;display:flex;flex-direction:column;gap:4px}
+.np b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top.playing .np span{color:var(--ink);font-weight:600;font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:4px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.eq s{width:3px;background:var(--red);height:4px;border-radius:2px}
+.playing .eq s{animation:eq .9s infinite ease-in-out alternate}
+.eq s:nth-child(2){animation-delay:.2s}.eq s:nth-child(3){animation-delay:.4s}.eq s:nth-child(4){animation-delay:.1s}
+@keyframes eq{to{height:16px}}
+.top .btn,.jz{display:none}
+.jz{font-size:12px;color:var(--mute);white-space:nowrap}
+@media(min-width:760px){.top .btn{display:inline-flex}}
+@media(min-width:1100px){.jz{display:inline}}
+main{padding-bottom:90px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.band+.band{padding-top:8px}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+h2 small{font-size:14px;font-weight:600;color:var(--red)}
+.sub{color:var(--mute);margin:-8px 0 18px;max-width:68ch}
+/* hero album */
+.hero{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.cover{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 30px 60px -20px rgba(250,45,72,.45),0 10px 24px rgba(0,0,0,.18);background:radial-gradient(120% 90% at 20% 10%,#ff9a5a 0,transparent 55%),radial-gradient(90% 90% at 90% 90%,#7a1cff 0,transparent 60%),linear-gradient(150deg,#fa2d48,#c2126b)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .t{position:absolute;left:8%;bottom:8%;color:#fff}
+.cover .t b{display:block;font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.cover .t span{font-size:14px;opacity:.9}
+.kind{font-size:14px;font-weight:600;color:var(--red)}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.hero .role{font-size:clamp(17px,2vw,20px);color:var(--mute);font-weight:500}
+.hero p{max-width:62ch;margin:16px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);font-size:13px;font-weight:500;white-space:nowrap}
+.chip.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fd06b}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* top charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.chart{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:var(--card)}
+.chart .n{font-size:13px;font-weight:700;color:var(--mute);width:16px}
+.chart .v{font-size:26px;font-weight:800;color:var(--red);line-height:1;white-space:nowrap}
+.chart .l{font-size:13px;color:var(--mute);line-height:1.35}
+/* pins */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.filters button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--card);font-weight:600;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.wall{columns:4 240px;column-gap:16px}
+.pin{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--card);cursor:pointer;position:relative;transition:transform .2s;border:0;padding:0;text-align:left;width:100%;display:block}
+.pin:hover{transform:translateY(-3px)}
+.art{position:relative;color:#fff;padding:22px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+.art .big{font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.art .cap{font-size:14px;opacity:.92;margin-top:6px;font-weight:500}
+.save{position:absolute;top:12px;right:12px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:13px;opacity:0;transition:opacity .2s}
+.pin:hover .save,.pin:focus-within .save,.save.done{opacity:1}
+.save.done{background:#111}
+.pbody{padding:12px 14px 16px}
+.pbody h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.pbody p{font-size:14px;color:var(--mute);margin:0}
+.tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--red)}
+.empty{color:var(--mute);padding:20px 0;display:none}
+/* albums */
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,220px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.album{scroll-snap-align:start;border:0;background:none;padding:0;text-align:left}
+.acov{aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:transform .2s}
+.album:hover .acov{transform:scale(1.02)}
+.acov b{font-size:30px;font-weight:800;line-height:1}
+.acov span{font-size:13px;font-weight:600;opacity:.9}
+.album h3{font-size:15px;font-weight:600;margin:10px 0 2px}
+.album p{font-size:13px;color:var(--mute);margin:0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);font-size:18px}
+/* playlists */
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.pl{background:var(--card);border-radius:16px;padding:16px}
+.plh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.plc{width:64px;height:64px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.plh h3{font-size:17px}.plh p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.tracks{list-style:none;margin:0;padding:0;counter-reset:t}
+.tracks li{counter-increment:t;display:flex;gap:12px;padding:8px 4px;border-top:1px solid var(--line);font-size:14px}
+.tracks li::before{content:counter(t);color:var(--mute);width:18px;text-align:right;flex:none}
+.more{margin-top:8px;border:0;background:none;color:var(--red);font-weight:600;font-size:14px;min-height:40px;padding:0 4px}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.note{background:var(--card);border-radius:16px;padding:18px}
+.note h3{font-size:18px;margin-bottom:10px}
+.note ul{margin:0;padding-left:18px}.note li{margin:6px 0;font-size:15px}
+.note li small{display:block;color:var(--mute);font-size:13px}
+/* contact */
+.radio{border-radius:22px;padding:clamp(24px,4vw,44px);color:#fff;background:radial-gradient(80% 120% at 0 0,#ff8a4c 0,transparent 55%),linear-gradient(135deg,#fa2d48,#a5106a 70%,#5b1bd6)}
+.radio h2{color:#fff;font-size:clamp(28px,4vw,44px);display:block}
+.radio p{max-width:60ch;opacity:.95}
+.radio .btn.soft{background:rgba(255,255,255,.18);color:#fff}
+.radio .btn.white{background:#fff;color:#c2126b}
+.contacts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}
+footer{padding:20px max(4vw,16px) 40px;color:var(--mute);font-size:13px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:var(--bg);border-radius:20px;max-width:720px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.shead{display:flex;gap:18px;align-items:flex-end;padding:20px;color:#fff;position:relative}
+.shead .acov{width:120px;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.shead h3{font-size:clamp(22px,3vw,30px)}
+.shead p{margin:4px 0 0;opacity:.9;font-size:14px}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;font-size:18px}
+.sbody{padding:8px 20px 22px}
+.sbody .tracks li{font-size:15px}
+.tabbar{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;text-decoration:none;color:var(--mute);min-width:56px;min-height:44px;justify-content:center}
+ .tabbar a.on{color:var(--red)}
+ .tabbar svg{width:22px;height:22px}
+}
+@media(max-width:600px){
+ .hero{grid-template-columns:minmax(0,1fr)}.cover{max-width:320px}
+ .wall{columns:2 150px;column-gap:10px}.pin{margin-bottom:10px}
+ .art .big{font-size:30px}.pbody p{font-size:13px}
+ .shead{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" aria-label="Library">
+  <div class="brand"><span class="dot">AT</span>Anindita</div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search my work" aria-label="Search my work"></label>
+  <nav class="nav" id="sidenav">
+    <a href="#home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Listen Now</a>
+    <a href="#pins"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="11" rx="2"/><rect x="13" y="3" width="8" height="7" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/><rect x="13" y="12" width="8" height="9" rx="2"/></svg>Pinned Wins</a>
+    <h4>Library</h4>
+    <a href="#albums"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Albums · Experience</a>
+    <a href="#playlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h12M4 12h12M4 18h8"/><circle cx="19" cy="17" r="2"/></svg>Playlists · Skills</a>
+    <a href="#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Liner Notes</a>
+    <a href="#radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Radio · Contact</a>
+    <h4>Saved</h4>
+    <a href="#pins" id="savedLink"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved pins (<span id="savedN">0</span>)</span></a>
+  </nav>
+  <div class="cta"><a class="btn red" href="mailto:anin.talukdar72@gmail.com">Let's talk</a></div>
+</aside>
+
+<div>
+<audio id="song" src="song.mp3" preload="none"></audio>
+<header class="top" id="top">
+  <div class="mini">AT</div>
+  <div class="np">
+    <b id="npTitle">Press play: The One Your Team Is Missing</b>
+    <span id="npSub">An original song by Anindita · Open to marketing and communications roles</span>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <span class="jz">Original song · AI-generated vocals</span><div class="eq" aria-hidden="true"><s></s><s></s><s></s><s></s></div>
+  <button class="play" id="play" aria-label="Play my song"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+  <a class="btn soft" href="cv.pdf" download>Download CV</a>
+</header>
+
+<main>
+<section class="band" id="home">
+  <div class="hero">
+    <div class="cover" role="img" aria-label="Album cover: Anindita, Volume 8">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".16"><circle cx="78" cy="22" r="10"/><circle cx="78" cy="22" r="18"/><circle cx="78" cy="22" r="26"/><circle cx="78" cy="22" r="34"/></g></svg>
+      <div class="t"><b>Anindita</b><span>Vol. 8 · 8 years in B2B marketing</span></div>
+    </div>
+    <div>
+      <div class="kind">Featured artist</div>
+      <h1>Anindita Talukdar</h1>
+      <div class="role">B2B Marketing and Communications Manager</div>
+      <div class="meta"><span class="chip live">Open to roles</span><span class="chip">London, UK</span><span class="chip">Open to relocating</span><span class="chip">Fintech · Public sector · Retail</span></div>
+      <p>I launch brands and products, run campaigns and events, and turn market insight into clear messages that win customers. As the sole marketer at a regulated B2B fintech firm, I launched a new wealth brand from zero and grew pipeline by 30%. I use AI and automation every day to work faster.</p>
+      <div class="row"><a class="btn red" href="#pins">Play the highlights</a><a class="btn soft" href="cv.pdf" download>Download CV</a><a class="btn soft" href="https://linkedin.com/in/anindita-talukdar-2a3510176" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="chartsH">
+  <h2 id="chartsH">Top charts <small>Results I own</small></h2>
+  <div class="charts" id="charts"></div>
+</section>
+
+<section class="band" id="pins" aria-labelledby="pinsH">
+  <h2 id="pinsH">Pinned wins <small id="pinCount"></small></h2>
+  <p class="sub">Each pin is one piece of work and its result. Tap a pin for the full story, or save the ones you want to ask me about.</p>
+  <div class="filters" id="filters" role="tablist" aria-label="Filter pins"></div>
+  <div class="wall" id="wall"></div>
+  <p class="empty" id="empty">No pins match that search. Try "events", "AI" or "launch".</p>
+</section>
+
+<section class="band" id="albums" aria-labelledby="albH">
+  <h2 id="albH">Albums <span class="arrows"><button id="prev" aria-label="Previous albums">‹</button><button id="next" aria-label="Next albums">›</button></span></h2>
+  <p class="sub">Every role is an album. Open one to see the tracklist.</p>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="band" id="playlists" aria-labelledby="plH">
+  <h2 id="plH">Playlists <small>Skills and tools</small></h2>
+  <div class="lists" id="lists"></div>
+</section>
+
+<section class="band" id="notes" aria-labelledby="noteH">
+  <h2 id="noteH">Liner notes</h2>
+  <div class="notes">
+    <div class="note"><h3>Education</h3><ul>
+      <li>MA Public Policy and Political Economy<small>King's College London · 2022 to 2023</small></li>
+      <li>MA Women's Studies<small>Tata Institute of Social Sciences, Mumbai · 2016 to 2018</small></li>
+      <li>BA History (Honours)<small>University of Delhi · 2013 to 2016</small></li></ul></div>
+    <div class="note"><h3>Certifications</h3><ul id="certs"></ul><button class="more" id="certMore">Show all</button></div>
+    <div class="note"><h3>B-sides · Volunteering</h3><ul>
+      <li>Volunteer Mentor, National Social Service Scheme, New Delhi<small>2013 to 2014 · Mentored blind children · Best Mentor award</small></li>
+      <li>Legal Aid and Rehabilitation Casework Intern, Prayas NGO, Mumbai<small>2016 · Case documentation support</small></li>
+      <li>Intern, Purbanchal Maitri Development Society<small>Women's life skills training and reporting</small></li></ul>
+      <h3 style="margin-top:16px">Languages</h3>
+      <div class="meta"><span class="chip">English</span><span class="chip">Hindi</span><span class="chip">Assamese</span><span class="chip">Bengali</span><span class="chip">French (basic)</span><span class="chip">German (basic)</span></div></div>
+  </div>
+</section>
+
+<section class="band" id="radio">
+  <div class="radio">
+    <div class="kind" style="color:#fff;opacity:.85">Radio · Live now</div>
+    <h2>Let's make the next hit together</h2>
+    <p>I am looking for marketing, communications and product marketing roles in B2B, fintech and tech. If you need someone who can launch, measure and tell the story, I would love to talk.</p>
+    <div class="row"><a class="btn white" href="mailto:anin.talukdar72@gmail.com?subject=Let's%20talk%20about%20a%20role">Email me</a><a class="btn soft" href="https://linkedin.com/in/anindita-talukdar-2a3510176" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn soft" href="cv.pdf" download>Download CV</a><button class="btn soft" id="copy">Copy email</button></div>
+    <div class="contacts"><span>anin.talukdar72@gmail.com</span><span>linkedin.com/in/anindita-talukdar-2a3510176</span><span>London, UK</span></div>
+  </div>
+</section>
+<footer>Designed as a music library and pin board. © 2026 Anindita Talukdar.</footer>
+</main>
+</div>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Home</a>
+  <a href="#pins"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="11" rx="2"/><rect x="13" y="3" width="8" height="7" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/><rect x="13" y="12" width="8" height="9" rx="2"/></svg>Wins</a>
+  <a href="#albums"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Albums</a>
+  <a href="#playlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h12M4 12h12M4 18h8"/></svg>Skills</a>
+  <a href="#radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/></svg>Contact</a>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const G={red:'linear-gradient(150deg,#fa2d48,#c2126b)',sun:'linear-gradient(150deg,#ff8a3d,#fa2d48)',plum:'linear-gradient(150deg,#7a1cff,#c2126b)',ocean:'linear-gradient(150deg,#1d6cff,#7a1cff)',teal:'linear-gradient(150deg,#0bb39a,#1d6cff)',ink:'linear-gradient(150deg,#2a2a33,#5b1bd6)',gold:'linear-gradient(150deg,#ffb800,#ff5a3d)',rose:'linear-gradient(150deg,#ff6aa8,#7a1cff)'};
+
+const charts=[['150+','qualified leads in 5 months for a brand launched from zero'],['500+','sign-ups in 7 months for the same launch'],['+48%','growth in marketing qualified leads'],['+30%','growth in sales pipeline'],['+32%','lift in lead-to-client conversion'],['100,000+','sign-ups for a national platform launch']];
+
+const pins=[
+{c:'Launch',g:G.red,h:190,big:'150+',cap:'qualified leads in 5 months',t:'Launched CHW Wealth Management from zero',d:'Owned positioning, messaging, events, the landing page and lead follow-up with sales. 500+ sign-ups in 7 months.',org:'Charter HCP',story:['Context: a new wealth brand inside a regulated B2B fintech firm, launched from zero.','What I did: wrote the positioning and messaging, planned launch events, built the landing page and set up lead follow-up with sales.','Result: 150+ qualified leads in 5 months and 500+ sign-ups in 7 months.']},
+{c:'Demand gen',g:G.sun,h:150,big:'+48%',cap:'marketing qualified leads',t:'Grew MQLs, conversion and pipeline',d:'MQLs up 48%, lead-to-client conversion up 32%, pipeline up 30%. Tracked in HubSpot, Salesforce, Excel and Tableau.',org:'Charter HCP',story:['Tracked every stage of the funnel in HubSpot and Salesforce.','Reported results to the C-suite with Excel and Tableau.','Result: MQLs +48%, lead-to-client conversion +32%, pipeline +30%.']},
+{c:'Demand gen',g:G.plum,h:220,big:'+20%',cap:'LinkedIn reply rate',t:'Ran a 40k multichannel mid-year campaign',d:'LinkedIn, email, WhatsApp and webinars. 150+ qualified leads. Lifted replies by narrowing the audience to finance leaders.',org:'Charter HCP',story:['Channels: LinkedIn, email, WhatsApp and webinars.','Key decision: narrowed the audience to finance leaders and decision-makers.','Result: 150+ qualified leads and LinkedIn reply rates up 20%.']},
+{c:'AI',g:G.ocean,h:170,big:'-30%',cap:'lead response time',t:'Automated lead handling on WhatsApp',d:'Built WhatsApp Business API automation that cut response times by 30% and lifted conversion by 10%.',org:'Charter HCP',story:['Problem: slow replies to new leads were losing deals.','What I did: automated lead handling with the WhatsApp Business API.','Result: response times down 30%, conversion up 10%.']},
+{c:'Events',g:G.gold,h:240,big:'60,000+',cap:'attendees across three trade shows',t:'Webinars, dinners, roundtables and trade shows',d:'Ran events on 10k+ budgets that generated 100+ qualified leads. Worked with UK influencers at a sponsored celebrity football match at the Emirates Stadium.',org:'Charter HCP',story:['Formats: webinars, executive dinners, roundtables and trade shows.','Budgets of 10k+ per event, owned end to end.','Result: 100+ qualified leads from three trade shows with 60,000+ attendees in total.','Also worked alongside UK influencers at a celebrity football match at the Emirates Stadium that Charter HCP sponsored.']},
+{c:'AI',g:G.ink,h:200,big:'30',cap:'colleagues trained on safe AI use',t:'Built an AI agent and trained the team',d:'Built an agent with n8n, Claude, Perplexity, Groq and Llama 3, and trained 30 colleagues on using AI safely.',org:'Charter HCP',story:['Built a working agent with n8n, Claude, Perplexity, Groq and Llama 3.','Wrote guidance on safe AI use for a regulated business.','Trained 30 colleagues.']},
+{c:'Content',g:G.rose,h:160,big:'10+',cap:'client case studies',t:'Thought leadership in trade press',d:'Published in SimplyBiz and The Intermediary, including "How eco loans are powering property deals". Ran Instagram and LinkedIn.',org:'Charter HCP',story:['Published thought leadership in SimplyBiz and The Intermediary.','Piece: "How eco loans are powering property deals".','Wrote 10+ client case studies and ran Instagram and LinkedIn for the firm.']},
+{c:'Sales enablement',g:G.teal,h:210,big:'100+',cap:'client calls using my material',t:'Battlecards, case studies and an introducer booklet',d:'Sales used them on 100+ client calls and 75+ meetings. Backed by competitor research in SEMrush, Gong, Fathom, Claude and Perplexity.',org:'Charter HCP',story:['Built Klue battlecards, case studies and an introducer booklet.','Researched competitors with SEMrush, Gong, Fathom, Claude and Perplexity.','Result: used on 100+ client calls and 75+ meetings.']},
+{c:'Content',g:G.plum,h:150,big:'Film',cap:'brand content with a London agency',t:'Filmed brand content with Scaling Edge',d:'Wrote the transcripts, ran the interviews, agreed the cut with the team and saw it through to the final edit.',org:'Charter HCP',story:['Wrote the interview transcripts.','Conducted the video interviews myself.','Agreed with the team what to keep and cut, and followed the work to the final edit on social media and the website.']},
+{c:'Demand gen',g:G.red,h:150,big:'ABM',cap:'account-based marketing',t:'ABM and paid media',d:'Built the ideal customer profile from CRM data. Managed paid LinkedIn and Google Ads budget, targeting, copy and optimisation.',org:'Charter HCP',story:['Built the ideal customer profile from CRM data in HubSpot and Salesforce.','Ran account-based marketing to target accounts.','Managed paid LinkedIn and Google Ads: budget, targeting, copy and optimisation.']},
+{c:'Leadership',g:G.ink,h:170,big:'FCA',cap:'compliant content, every time',t:'Advisor to the C-suite',d:'Get all client-facing content through FCA compliance approval, advise the Director and C-suite on messaging, and mentor 2 to 3 interns.',org:'Charter HCP',story:['Work within an FCA compliance approval process for all client-facing content.','Advise the Director and C-suite on messaging.','Mentor 2 to 3 interns.']},
+{c:'Launch',g:G.teal,h:230,big:'100,000+',cap:'sign-ups for a national launch',t:'Go-to-market for a national inclusion platform',d:'Owned launch communications under India\'s Ministry of Electronics and IT. Engagement up 25%, organic traffic up 28%.',org:'CSC e-Governance Services',story:['Owned go-to-market communications for a national digital and financial inclusion platform.','Managed stakeholders up to ministerial level.','Result: 100,000+ sign-ups, engagement up 25% and organic traffic up 28%.']},
+{c:'Content',g:G.sun,h:180,big:'60%',cap:'newsletter open rate',t:'A newsletter people actually opened',d:'50,000+ opens a week. Led a team of five and wrote the internal newsletter for 300+ people.',org:'CSC e-Governance Services',story:['Produced a newsletter with a 60% open rate and 50,000+ opens a week.','Led a team of five.','Wrote the internal newsletter for 300+ people.']},
+{c:'Events',g:G.ocean,h:160,big:'100+',cap:'guests incl. ministers',t:'Digital India webinars and an executive dinner',d:'Ran 10+ webinars and hosted a dinner for 100+ guests, including ministers and parliamentarians.',org:'CSC e-Governance Services',story:['Ran 10+ webinars, including Digital India webinars with 150+ registrations and 70+ attendees.','Hosted an executive dinner for 100+ guests, including ministers and parliamentarians.']},
+{c:'Demand gen',g:G.rose,h:140,big:'A/B',cap:'tested on Facebook and Twitter',t:'Tested, then moved to what worked',d:'Ran A/B tests on content and format, then shifted posting to the best performers.',org:'CSC e-Governance Services',story:['Ran A/B tests on Facebook and Twitter to find the best content and format for the target audience.','Moved posting to what performed best.','Also ran social media and YouTube for the MeitY ministry with parliamentarians and NGOs.']},
+{c:'AI',g:G.gold,h:150,big:'Now',cap:'AI-native product marketing',t:'Freelance PMM for a stealth AI product',d:'Use AI agents and automation across positioning, messaging and go-to-market. Details confidential.',org:'Stealth AI company',story:['Freelance product marketing for an AI-native product in stealth.','Use AI agents and automations across positioning, messaging and go-to-market.','Details are confidential.']},
+{c:'Content',g:G.teal,h:140,big:'+20%',cap:'lead conversion',t:'Content that converted',d:'Targeted content that lifted lead conversion by 20% and cut campaign delivery time by 30%.',org:'Mnemonic Education',story:['Wrote targeted content for student audiences.','Result: lead conversion up 20%, campaign delivery time down 30%.']},
+{c:'Leadership',g:G.plum,h:150,big:'SPSS',cap:'campaign effectiveness research',t:'Research for policy leaders',d:'Wrote executive briefings and a research paper, and measured campaign effectiveness with SPSS.',org:'Global Institute for Women\'s Leadership, KCL',story:['Wrote executive briefings and a research paper for policy leaders at the Global Institute for Women\'s Leadership.','Used SPSS analysis to measure campaign effectiveness.']}
+];
+
+const albums=[
+{n:'Stealth AI company',r:'AI-native Product Marketing Manager · Freelance',y:'Apr 2026 to now',k:'AI',g:G.ink,tr:['Freelance product marketing for an AI-native product in stealth. Details confidential.','Use AI agents and automations across positioning, messaging and go-to-market work.']},
+{n:'Charter HCP',r:'Communications and Marketing Manager',y:'Oct 2024 to now',k:'CH',g:G.red,tr:['Launched the CHW Wealth Management brand from zero: 150+ qualified leads in 5 months, 500+ sign-ups in 7 months.','Grew MQLs by 48%, lead-to-client conversion by 32% and pipeline by 30%.','Ran a 40k mid-year campaign that produced 150+ qualified leads and lifted LinkedIn reply rates by 20%.','Ran ABM in HubSpot and Salesforce and managed paid LinkedIn and Google Ads.','Ran webinars, executive dinners, roundtables and trade shows that generated 100+ qualified leads.','Published thought leadership in SimplyBiz and The Intermediary and wrote 10+ client case studies.','Produced filmed brand content with Scaling Edge, a London agency.','Built Klue battlecards and sales material used on 100+ client calls and 75+ meetings.','Automated lead handling on WhatsApp: response times down 30%, conversion up 10%.','Built an AI agent and trained 30 colleagues on safe AI use.','Sole marketing function with direct C-suite accountability, working within FCA compliance approval.']},
+{n:'Selfridges and John Lewis',r:'Brand Consultant · Part-time',y:'Nov 2023 to Sep 2024',k:'SJ',g:G.rose,tr:['Represented beauty brands Xerjoff, Neom, Phlur and Dolce & Gabbana.','Translated product detail into clear messages for shoppers.','Ran launches and in-store events, and handled samples and gifting.']},
+{n:'Global Institute for Women\'s Leadership',r:'Research Assistant · King\'s College London',y:'Nov 2022 to May 2023',k:'GIWL',g:G.ocean,tr:['Wrote executive briefings and a research paper for policy leaders.','Used SPSS analysis to measure campaign effectiveness.']},
+{n:'CSC e-Governance Services',r:'Marketing and Communications Specialist · Ministry of Electronics and IT',y:'Feb 2019 to Jan 2020',k:'CSC',g:G.teal,tr:['Owned go-to-market communications for a national platform launch: 100,000+ sign-ups.','Grew engagement by 25% and organic traffic by 28%.','Newsletter with a 60% open rate and 50,000+ opens a week. Led a team of five.','Ran 10+ webinars and an executive dinner for 100+ guests, including ministers.','Ran social media and YouTube for the MeitY ministry with parliamentarians and NGOs.','Ran A/B tests on Facebook and Twitter and moved posting to what worked.','Wrote articles, press releases and thought leadership on Digital India in rural India.']},
+{n:'Mnemonic Education',r:'Content Marketing Writer',y:'Jun 2018 to Dec 2018',k:'ME',g:G.gold,tr:['Wrote targeted content that improved lead conversion by 20%.','Cut campaign delivery time by 30%.']}
+];
+
+const lists=[
+{n:'Marketing and Communications',k:'MC',g:G.red,i:['Go-to-market and product launch','Positioning and messaging','Demand generation','Account-based marketing','Events and webinars','Content and thought leadership','Social media and influencer collaboration','Sales enablement','Competitive intelligence','Agency management','Budget management']},
+{n:'AI-first Marketing',k:'AI',g:G.ink,i:['Claude, Claude Connectors (MCP) and Skills','OpenAI Codex','n8n','Perplexity','ChatGPT','NotebookLM','Groq and Llama 3 (agent build)','Kling AI','AI safe-use governance and training']},
+{n:'Data and Analytics',k:'DA',g:G.ocean,i:['KPI reporting','Campaign analysis','Excel','Salesforce CRM','HubSpot','6sense','Marketo','SEMrush','Tableau (working knowledge)','Power BI (working knowledge)','Airtable','Gong','Fathom','Klue']},
+{n:'Workflow and Design',k:'WD',g:G.rose,i:['Notion','Jira','Loom','Calendly','Canva','Wix','Adobe','Figma']}
+];
+
+const certs=['Anthropic Claude AI Certification (Skilljar, 2026)','AI Essentials (Coursera, 2024)','Introduction to Generative AI (Google Skills)','Sales Enablement (HubSpot Academy)','Digital Marketing (HubSpot Academy)','API Fundamentals (APIVerve Academy)','Fintech Essentials: AI, Blockchain and Digital Lending (SWAYAM Plus)','Healthcare Marketing and Patient Engagement (LSBA)','AI SEO, Alex Genadinik (Coursera)','Semrush Academy short courses','Introduction to Cybersecurity (Cisco Networking Academy)'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('at-saved')||'[]'))}catch(e){}
+const store=()=>{try{localStorage.setItem('at-saved',JSON.stringify([...saved]))}catch(e){};$('#savedN').textContent=saved.size};
+
+$('#charts').innerHTML=charts.map((c,i)=>`<div class="chart"><span class="n">${i+1}</span><div><div class="v">${c[0]}</div><div class="l">${c[1]}</div></div></div>`).join('');
+
+const cats=['All','Saved',...new Set(pins.map(p=>p.c))];
+let cat='All';
+$('#filters').innerHTML=cats.map(c=>`<button role="tab" data-c="${c}" class="${c==='All'?'on':''}">${c}</button>`).join('');
+function drawPins(){
+  const q=$('#q').value.trim().toLowerCase();
+  const list=pins.map((p,i)=>({...p,i})).filter(p=>(cat==='All'||(cat==='Saved'?saved.has(p.i):p.c===cat))&&(!q||(p.t+p.d+p.c+p.org+p.cap).toLowerCase().includes(q)));
+  $('#wall').innerHTML=list.map(p=>`<article class="pin" tabindex="0" data-i="${p.i}" aria-label="${esc(p.t)}"><div class="art" style="background:${p.g};min-height:${p.h}px"><button class="save ${saved.has(p.i)?'done':''}" data-s="${p.i}">${saved.has(p.i)?'Saved':'Save'}</button><div class="big">${esc(p.big)}</div><div class="cap">${esc(p.cap)}</div></div><div class="pbody"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="tag">${esc(p.c)} · ${esc(p.org)}</span></div></article>`).join('');
+  $('#empty').style.display=list.length?'none':'block';
+  $('#pinCount').textContent=list.length+' pins';
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));drawPins()});
+$('#q').addEventListener('input',()=>{drawPins();if($('#q').value)document.getElementById('pins').scrollIntoView()});
+$('#wall').addEventListener('click',e=>{
+  const s=e.target.closest('.save');
+  if(s){e.stopPropagation();const i=+s.dataset.s;saved.has(i)?saved.delete(i):saved.add(i);store();drawPins();return}
+  const p=e.target.closest('.pin');if(p)openPin(+p.dataset.i);
+});
+$('#wall').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pin'))openPin(+e.target.dataset.i)});
+$('#savedLink').addEventListener('click',()=>{cat='Saved';document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.c==='Saved'));drawPins()});
+
+$('#shelf').innerHTML=albums.map((a,i)=>`<button class="album" data-a="${i}"><div class="acov" style="background:${a.g}"><span>${esc(a.y)}</span><b>${esc(a.k)}</b></div><h3>${esc(a.n)}</h3><p>${esc(a.r)}</p></button>`).join('');
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.album');if(b)openAlbum(+b.dataset.a)});
+const step=d=>$('#shelf').scrollBy({left:d*240,behavior:'smooth'});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+
+$('#lists').innerHTML=lists.map((l,i)=>`<div class="pl"><div class="plh"><div class="plc" style="background:${l.g}">${l.k}</div><div><h3>${esc(l.n)}</h3><p>Playlist · ${l.i.length} tracks</p></div></div><ol class="tracks" id="pl${i}">${l.i.map((t,j)=>`<li ${j>4?'hidden':''}>${esc(t)}</li>`).join('')}</ol>${l.i.length>5?`<button class="more" data-l="${i}">Show all ${l.i.length}</button>`:''}</div>`).join('');
+$('#lists').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const ol=$('#pl'+b.dataset.l);const open=b.dataset.open==='1';ol.querySelectorAll('li').forEach((li,j)=>{if(j>4)li.hidden=open});b.dataset.open=open?'0':'1';b.textContent=open?'Show all '+ol.children.length:'Show less'});
+
+let certOpen=false;
+const drawCerts=()=>{$('#certs').innerHTML=(certOpen?certs:certs.slice(0,4)).map(c=>`<li>${esc(c)}</li>`).join('');$('#certMore').textContent=certOpen?'Show less':'Show all '+certs.length};
+$('#certMore').onclick=()=>{certOpen=!certOpen;drawCerts()};
+
+const modal=$('#modal'),sheet=$('#sheet');let lastFocus=null;
+function show(html){lastFocus=document.activeElement;sheet.innerHTML=html;modal.classList.add('open');sheet.querySelector('.x').focus()}
+function close(){modal.classList.remove('open');if(lastFocus)lastFocus.focus()}
+function openPin(i){const p=pins[i];show(`<div class="shead" style="background:${p.g}"><button class="x" aria-label="Close">✕</button><div><div class="big" style="font-size:44px;font-weight:800;line-height:1">${esc(p.big)}</div><p>${esc(p.cap)}</p><h3 id="mTitle" style="margin-top:14px">${esc(p.t)}</h3><p>${esc(p.org)} · ${esc(p.c)}</p></div></div><div class="sbody"><ol class="tracks">${p.story.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="row" style="margin-top:16px"><a class="btn red" href="mailto:anin.talukdar72@gmail.com?subject=${encodeURIComponent('About: '+p.t)}">Ask me about this</a></div></div>`)}
+function openAlbum(i){const a=albums[i];show(`<div class="shead" style="background:${a.g}"><button class="x" aria-label="Close">✕</button><div class="acov" style="background:rgba(255,255,255,.14)"><span>${esc(a.y)}</span><b>${esc(a.k)}</b></div><div><div style="font-size:13px;font-weight:600;opacity:.85">Album</div><h3 id="mTitle">${esc(a.n)}</h3><p>${esc(a.r)}</p><p>${esc(a.y)} · ${a.tr.length} tracks</p></div></div><div class="sbody"><ol class="tracks">${a.tr.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`)}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();
+  if(e.target.closest&&e.target.closest('#shelf')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
+
+
+/* original song, sung by an AI voice, rendered to song.mp3 */
+const audio=$('#song');
+const STARTS=[10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0],LINE=5.0;
+const lyrics=[
+"Your inbox is full and the deadline is near",
+"You need someone steady, someone who's clear",
+"I'll launch it, I'll pitch it, I'll see it right through",
+"From the very first draft to the final review",
+"So reach out, call me, don't let this slip",
+"I'm the one your team is missing",
+"Always handy, ready for the climb",
+"I'll bring you the best deals, every time",
+"I work with the room, I lift up the crew",
+"I share all the wins and the hard lessons too",
+"Give me a challenge, I'll give you a plan",
+"Numbers that move and a brand that stands",
+"So reach out, call me, I'm ready to start",
+"I'm the one your team is missing",
+"Good with the people, good with the craft",
+"Call me today, and let's make it last"];
+
+/* now playing: the song, with each lyric line shown in time */
+const playBtn=$('#play'),top=$('#top'),npT=$('#npTitle'),npS=$('#npSub');
+const idleT=npT.textContent,idleS=npS.textContent;
+const PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+let raf=null,lastLine=-2;
+function lineAt(t){let k=-1;for(let i=0;i<STARTS.length;i++)if(t>=STARTS[i]-.15)k=i;return k}
+function tick(){const t=audio.currentTime,d=audio.duration||1,k=lineAt(t);
+  $('#prog').style.width=(t/d*100)+'%';
+  if(k!==lastLine){lastLine=k;npS.textContent=k<0?'Intro':lyrics[k]}
+  raf=requestAnimationFrame(tick)}
+function setPlaying(p){top.classList.toggle('playing',p);playBtn.innerHTML=p?PAUSE:PLAY;playBtn.setAttribute('aria-label',p?'Pause my song':'Play my song');
+  if(p){npT.textContent='Now playing: The One Your Team Is Missing · Anindita';cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+  else{cancelAnimationFrame(raf);npT.textContent=idleT;npS.textContent=idleS;lastLine=-2}}
+playBtn.onclick=async()=>{
+  if(!audio.paused){audio.pause();return}
+  try{await audio.play()}catch(e){npS.textContent='Tap play again to start the song'}};
+audio.addEventListener('play',()=>setPlaying(true));
+audio.addEventListener('pause',()=>setPlaying(false));
+audio.addEventListener('ended',()=>{audio.currentTime=0;setPlaying(false);$('#prog').style.width='0'});
+
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('anin.talukdar72@gmail.com');$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='anin.talukdar72@gmail.com'}};
+
+/* highlight current section in nav */
+const links=[...document.querySelectorAll('#sidenav a[href^="#"]:not(#savedLink), #tabbar a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id='#'+en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id))}})},{rootMargin:'-40% 0px -55% 0px'});
+['home','pins','albums','playlists','notes','radio'].forEach(id=>io.observe(document.getElementById(id)));
+
+drawPins();drawCerts();store();
+}
+</script>
+</body>
+</html>
